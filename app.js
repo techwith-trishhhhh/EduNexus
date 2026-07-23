@@ -1,3 +1,6 @@
+import { auth, provider } from "./firebase-config.js";
+import { signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
 // 1. THEME SWITCHER (LIGHT / DARK)
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const themeIcon = document.getElementById('themeIcon');
@@ -166,5 +169,40 @@ onAuthStateChanged(auth, (user) => {
     
     loginBtn.classList.remove("hidden");
     userProfile.classList.add("hidden");
+  }
+});
+
+const loginBtn = document.getElementById("login-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const userProfile = document.getElementById("user-profile");
+const userAvatar = document.getElementById("user-avatar");
+const userName = document.getElementById("user-name");
+
+if (loginBtn) {
+  loginBtn.addEventListener("click", () => {
+    signInWithPopup(auth, provider)
+      .then((result) => console.log("Logged in:", result.user.displayName))
+      .catch((error) => console.error("Login Error:", error));
+  });
+}
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    signOut(auth)
+      .then(() => console.log("Logged out"))
+      .catch((error) => console.error("Logout Error:", error));
+  });
+}
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    if (loginBtn) loginBtn.classList.add("hidden");
+    if (userProfile) userProfile.classList.remove("hidden");
+    
+    if (userAvatar) userAvatar.src = user.photoURL || "https://via.placeholder.com/150";
+    if (userName) userName.textContent = user.displayName ? user.displayName.split(" ")[0] : "User";
+  } else {
+    if (loginBtn) loginBtn.classList.remove("hidden");
+    if (userProfile) userProfile.classList.add("hidden");
   }
 });
