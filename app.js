@@ -127,3 +127,44 @@ function sendCommunityMsg() {
         feed.scrollTop = feed.scrollHeight;
     }
 }
+
+import { auth, provider } from "./firebase-config.js"; // তোমার ফায়ারবেস কনফিগারেশন ফাইল
+import { signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const loginBtn = document.getElementById("login-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const userProfile = document.getElementById("user-profile");
+const userAvatar = document.getElementById("user-avatar");
+const userName = document.getElementById("user-name");
+
+
+loginBtn.addEventListener("click", () => {
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      console.log("Logged in as:", result.user.displayName);
+    })
+    .catch((error) => console.error("Login Error:", error));
+});
+
+
+logoutBtn.addEventListener("click", () => {
+  signOut(auth)
+    .then(() => console.log("Logged out successfully"))
+    .catch((error) => console.error("Logout Error:", error));
+});
+
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    
+    loginBtn.classList.add("hidden");
+    userProfile.classList.remove("hidden");
+    
+    userAvatar.src = user.photoURL || "https://via.placeholder.com/150";
+    userName.textContent = user.displayName.split(" ")[0]; // শুধু প্রথম নাম দেখাবে
+  } else {
+    
+    loginBtn.classList.remove("hidden");
+    userProfile.classList.add("hidden");
+  }
+});

@@ -53,9 +53,22 @@
                     </select>
                 </div>
 
-                <button id="login-btn" class="btn btn-primary">
-                    <i class="fa-solid fa-user-check"></i> Profile / Login
-                </button>
+                <!-- Auth Container -->
+      <div id="auth-container">
+       
+        <button id="login-btn" class="btn btn-primary">
+          <i class="fa-solid fa-user-check"></i> Profile / Login
+        </button>
+
+        
+        <div id="user-profile" class="user-profile hidden">
+          <img id="user-avatar" src="" alt="User Avatar" class="profile-avatar">
+          <span id="user-name" class="profile-name"></span>
+          <button id="logout-btn" class="btn-logout" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
             </div>
         </div>
     </header>
