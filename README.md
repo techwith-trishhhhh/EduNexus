@@ -79,4 +79,4 @@ Built-in dynamic language switcher allowing instantaneous UI translation without
   │ Semantics   │            │ CSS Vars    │            │ i18n Engine │
   │ Modals      │            │ Dark Theme  │            │ Auth Modals │
   │ Responsive  │            │ Flex/Grid   │            │ DOM Logic   │
-  └─────────────┘            └─────────────┘            └─────────────┘──┴────────────────┘
+  └─────────────┘            └─────────────┘            └─────────────┘
