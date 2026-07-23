@@ -131,8 +131,6 @@ function sendCommunityMsg() {
     }
 }
 
-import { auth, provider } from "./firebase-config.js"; // তোমার ফায়ারবেস কনফিগারেশন ফাইল
-import { signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 const loginBtn = document.getElementById("login-btn");
 const logoutBtn = document.getElementById("logout-btn");
@@ -164,7 +162,7 @@ onAuthStateChanged(auth, (user) => {
     userProfile.classList.remove("hidden");
     
     userAvatar.src = user.photoURL || "https://via.placeholder.com/150";
-    userName.textContent = user.displayName.split(" ")[0]; // শুধু প্রথম নাম দেখাবে
+    userName.textContent = user.displayName.split(" ")[0]; // Displays only first name
   } else {
     
     loginBtn.classList.remove("hidden");
@@ -201,6 +199,54 @@ onAuthStateChanged(auth, (user) => {
     
     if (userAvatar) userAvatar.src = user.photoURL || "https://via.placeholder.com/150";
     if (userName) userName.textContent = user.displayName ? user.displayName.split(" ")[0] : "User";
+  } else {
+    if (loginBtn) loginBtn.classList.remove("hidden");
+    if (userProfile) userProfile.classList.add("hidden");
+  }
+});
+
+
+const loginBtn = document.getElementById("login-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const userProfile = document.getElementById("user-profile");
+const userAvatar = document.getElementById("user-avatar");
+const userName = document.getElementById("user-name");
+
+if (loginBtn) {
+  loginBtn.addEventListener("click", () => {
+    signInWithPopup(auth, provider)
+      .then((result) => console.log("Logged in:", result.user.displayName))
+      .catch((error) => console.error("Login Error:", error));
+  });
+}
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    signOut(auth)
+      .then(() => console.log("Logged out"))
+      .catch((error) => console.error("Logout Error:", error));
+  });
+}
+
+// ইউজারের স্টেট চেক ও ছবি জেনারেট করার লজিক
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    if (loginBtn) loginBtn.classList.add("hidden");
+    if (userProfile) userProfile.classList.remove("hidden");
+    
+    if (userName) {
+      userName.textContent = user.displayName ? user.displayName.split(" ")[0] : "User";
+    }
+
+    if (userAvatar) {
+      const name = user.displayName || "User";
+      // ইউজারের গুগল ফটো থাকলে সেটা, না থাকলে নামের প্রথম অক্ষরের চমৎকার অবতার দেখাবে
+      userAvatar.src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&bold=true`;
+
+      userAvatar.onerror = () => {
+        userAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&bold=true`;
+      };
+    }
   } else {
     if (loginBtn) loginBtn.classList.remove("hidden");
     if (userProfile) userProfile.classList.add("hidden");
