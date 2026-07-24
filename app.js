@@ -15,17 +15,19 @@ import {
     addDoc, 
     onSnapshot, 
     query, 
-    orderBy 
+    orderBy,
+    doc,
+    setDoc 
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 
 // ==========================================
-// 2. AUTHENTICATION SYSTEM
+// 2. AUTHENTICATION SYSTEM & AUTO PROFILE SAVE
 // ==========================================
 const loginBtn = document.querySelector('.Profile\\/Login, button[aria-label="Profile / Login"]') || document.querySelector('.bg-\\[\\#0f2b48\\]');
 
-// Listen to Auth State Changes
-onAuthStateChanged(auth, (user) => {
+// Listen to Auth State Changes & Auto Save User Profile to Firestore
+onAuthStateChanged(auth, async (user) => {
     if (user) {
         if (user.isAnonymous) {
             console.log("Logged in as Guest User");
@@ -35,6 +37,24 @@ onAuthStateChanged(auth, (user) => {
             if (loginBtn) {
                 const firstName = user.displayName ? user.displayName.split(" ")[0] : "User";
                 loginBtn.innerHTML = `<span>👤 ${firstName}</span>`;
+            }
+
+            // 🚀 ইউজার লগইন করলেই তার প্রোফাইল 'users' কলেকশনে সেভ/আপডেট হবে
+            try {
+                await setDoc(doc(db, "users", user.uid), {
+                    name: user.displayName || "Student User",
+                    email: user.email || "",
+                    photo: user.photoURL || "",
+                    college: "MAKAUT Affiliate", // ডিফল্ট কলেজ (প্রয়োজনে পরিবর্তন করা যাবে)
+                    dept: "IT",                  // ডিফল্ট ডিপার্টমেন্ট
+                    year: "1st/2nd Year",
+                    skills: ["JavaScript", "HTML/CSS", "Web Dev"],
+                    lastLogin: new Date()
+                }, { merge: true }); // merge: true দিলে ইউজার আগে থাকলে ডাটা ওভাররাইট না হয়ে আপডেট হবে
+
+                console.log("User synced with Peer Finder successfully!");
+            } catch (err) {
+                console.error("Error updating user in Firestore:", err);
             }
         }
     } else {
@@ -60,7 +80,9 @@ window.handleLogout = function() {
 };
 
 
-// Global Array to Store Peers
+// ==========================================
+// 3. BENGAL PEER FINDER (REALTIME FETCH & NAVIGATION)
+// ==========================================
 let allPeers = [];
 let currentSelectedPeer = "Peer";
 
@@ -332,7 +354,7 @@ window.sendDirectMessage = async function() {
 // Event Listeners for Page Load
 document.addEventListener('DOMContentLoaded', () => {
     loadPeerList();
-    setupCollegeDeptFilter(); // ফিল্টারিং ইভেন্ট লিসেনার সেটআপ করবে
+    setupCollegeDeptFilter();
 
     const sendMsgBtn = document.getElementById('chatSendBtn');
     const chatInputBtn = document.getElementById('chatInput');
