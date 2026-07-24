@@ -571,3 +571,113 @@ if(closeNotesUploadBtn && notesUploadModal) {
         notesUploadModal.style.display = 'none';
     });
 }
+
+
+// ==========================================
+// DIRECT MESSAGING LOGIC (FIREBASE CHAT)
+// ==========================================
+
+let activeChatUserId = null;
+
+// ১. স্টুডেন্ট কার্ডের 'Send Direct Message' বাটনে ক্লিক করলে
+document.addEventListener('click', function (e) {
+    if (e.target && e.target.classList.contains('send-msg-btn')) {
+        const userId = e.target.getAttribute('data-user-id');
+        const userName = e.target.getAttribute('data-user-name');
+        
+        activeChatUserId = userId;
+        
+        // চ্যাট বক্সের টাইটেল আপডেট
+        const chatHeader = document.querySelector('.chat-header-title');
+        if (chatHeader) chatHeader.innerText = `Chat with ${userName}`;
+        
+        // লাইভ মেসেজ লোড করা শুরু
+        listenToMessages(userId);
+    }
+});
+
+// ২. Send বাটনে ক্লিক করে মেসেজ পাঠানো
+const sendBtn = document.getElementById('sendMessageBtn');
+const msgInput = document.getElementById('messageInput');
+
+if (sendBtn && msgInput) {
+    sendBtn.addEventListener('click', async () => {
+        const text = msgInput.value.trim();
+        const currentUser = firebase.auth().currentUser;
+
+        if (!currentUser) {
+            alert("মেসেজ পাঠাতে আগে Profile / Login এ ক্লিক করে লগইন করুন!");
+            return;
+        }
+
+        if (!activeChatUserId) {
+            alert("মেসেজ পাঠানোর জন্য আগে কোনো ইউজারের 'Send Direct Message' বাটনে ক্লিক করুন!");
+            return;
+        }
+
+        if (text !== "") {
+            try {
+                await db.collection("chats").add({
+                    senderId: currentUser.uid,
+                    receiverId: activeChatUserId,
+                    message: text,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                msgInput.value = "";
+            } catch (err) {
+                console.error("Error sending message: ", err);
+                alert("মেসেজ পাঠাতে সমস্যা হচ্ছে: " + err.message);
+            }
+        }
+    });
+}
+
+
+function listenToMessages(targetUserId) {
+    const currentUser = firebase.auth().currentUser;
+    if (!currentUser) return;
+
+    db.collection("chats")
+        .orderBy("timestamp", "asc")
+        .onSnapshot((snapshot) => {
+            const chatContainer = document.getElementById('chatMessagesContainer');
+            if (!chatContainer) return;
+            
+            chatContainer.innerHTML = ''; 
+
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+
+                const isCurrentConversation = 
+                    (data.senderId === currentUser.uid && data.receiverId === targetUserId) ||
+                    (data.senderId === targetUserId && data.receiverId === currentUser.uid);
+
+                if (isCurrentConversation) {
+                    const isMe = data.senderId === currentUser.uid;
+                    
+                    const msgDiv = document.createElement('div');
+                    msgDiv.style.padding = "8px 12px";
+                    msgDiv.style.margin = "6px 0";
+                    msgDiv.style.borderRadius = "10px";
+                    msgDiv.style.maxWidth = "75%";
+                    msgDiv.style.wordBreak = "break-word";
+                    
+                    if (isMe) {
+                        msgDiv.style.background = "#0f2b48";
+                        msgDiv.style.color = "#ffffff";
+                        msgDiv.style.marginLeft = "auto"; // ডানদিকে থাকবে
+                    } else {
+                        msgDiv.style.background = "#e2e8f0";
+                        msgDiv.style.color = "#1e293b";
+                        msgDiv.style.marginRight = "auto"; // বামদিকে থাকবে
+                    }
+
+                    msgDiv.innerText = data.message;
+                    chatContainer.appendChild(msgDiv);
+                }
+            });
+
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        });
+}
