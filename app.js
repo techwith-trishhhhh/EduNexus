@@ -681,3 +681,21 @@ function listenToMessages(targetUserId) {
             chatContainer.scrollTop = chatContainer.scrollHeight;
         });
 }
+
+
+// Upload Assignment Modal Controls
+const openAssignmentModalBtn = document.getElementById('openAssignmentModalBtn');
+const closeAssignmentModalBtn = document.getElementById('closeAssignmentModalBtn');
+const assignmentModal = document.getElementById('assignmentModal');
+
+if (openAssignmentModalBtn && assignmentModal) {
+    openAssignmentModalBtn.addEventListener('click', () => {
+        assignmentModal.style.display = 'flex';
+    });
+}
+
+if (closeAssignmentModalBtn && assignmentModal) {
+    closeAssignmentModalBtn.addEventListener('click', () => {
+        assignmentModal.style.display = 'none';
+    });
+}

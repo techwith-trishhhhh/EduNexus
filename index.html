@@ -503,7 +503,7 @@
                         <input type="url" id="resLink" placeholder="https://drive.google.com/file/d/..." required style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; outline: none;">
                     </div>
 
-                    <button type="submit" style="background: #f97316; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; margin-top: 10px; cursor: pointer;">
+                    <button type="submit" style="background: #0f2b48; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 600; margin-top: 10px; cursor: pointer;">
                         Submit Resource
                     </button>
                 </form>
@@ -512,61 +512,55 @@
 
 </div>
 
-<!-- Dedicated Assignment Upload Modal -->
-            <div id="assignmentUploadModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center;">
-                <div style="background: #ffffff; padding: 24px; border-radius: 16px; width: 100%; max-width: 520px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
-                        <h3 style="margin: 0; color: #0f2b48; font-size: 1.2rem; font-weight: 700;">📝 Upload / Post Assignment</h3>
-                        <button id="closeAssignmentUploadBtn" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
-                    </div>
+<!-- Dedicated Upload Assignment Modal -->
+<div id="assignmentModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center;">
+    <div style="background: #ffffff; padding: 24px; border-radius: 16px; width: 100%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+            <h3 style="margin: 0; color: #0f2b48; font-size: 1.2rem; font-weight: 700;">📝 Upload Assignment</h3>
+            <button id="closeAssignmentModalBtn" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
+        </div>
 
-                    <form id="assignmentForm" style="display: flex; flex-direction: column; gap: 12px;">
-                        <div style="display: flex; gap: 10px;">
-                            <div style="flex: 1;">
-                                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Department</label>
-                                <select id="assignDept" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
-                                    <option value="">Select Department</option>
-                                    <option value="Information Technology (IT)">Information Technology (IT)</option>
-                                    <option value="Computer Science & Engineering (CSE)">Computer Science & Engineering (CSE)</option>
-                                    <option value="Electronics & Comm. Engg (ECE)">Electronics & Comm. Engg (ECE)</option>
-                                    <option value="Electrical Engineering (EE)">Electrical Engineering (EE)</option>
-                                    <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
-                                    <option value="Civil Engineering (CE)">Civil Engineering (CE)</option>
-                                </select>
-                            </div>
+        <form id="assignmentForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Subject / Assignment Name</label>
+                <input type="text" id="assignmentTitle" placeholder="e.g. Mathematics II Assignment 1" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+            </div>
 
-                            <div style="flex: 1;">
-                                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Semester</label>
-                                <select id="assignSemester" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
-                                    <option value="">Select Sem</option>
-                                    <option value="1st Sem">1st Sem</option>
-                                    <option value="2nd Sem">2nd Sem</option>
-                                    <option value="3rd Sem">3rd Sem</option>
-                                    <option value="4th Sem">4th Sem</option>
-                                    <option value="5th Sem">5th Sem</option>
-                                    <option value="6th Sem">6th Sem</option>
-                                    <option value="7th Sem">7th Sem</option>
-                                    <option value="8th Sem">8th Sem</option>
-                                </select>
-                            </div>
-                        </div>
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Department</label>
+                    <select id="assignmentDept" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="">Select Dept</option>
+                        <option value="IT">IT</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EE">EE</option>
+                    </select>
+                </div>
 
-                        <div>
-                            <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Lab / Subject Name</label>
-                            <input type="text" id="labSubject" placeholder="e.g. Data Structures Lab / Analog Electronics Lab" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
-                        </div>
-
-                        <div>
-                            <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">PDF / Google Drive Link</label>
-                            <input type="url" id="labLink" placeholder="https://drive.google.com/file/d/..." required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
-                        </div>
-
-                        <button type="submit" style="background: #10b981; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; margin-top: 6px; cursor: pointer;">
-                            🚀 Post Lab Manual
-                        </button>
-                    </form>
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Semester</label>
+                    <select id="assignmentSem" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="">Select Sem</option>
+                        <option value="1st Sem">1st Sem</option>
+                        <option value="2nd Sem">2nd Sem</option>
+                        <option value="3rd Sem">3rd Sem</option>
+                        <option value="4th Sem">4th Sem</option>
+                    </select>
                 </div>
             </div>
+
+            <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">PDF / Drive Link</label>
+                <input type="url" id="assignmentLink" placeholder="https://drive.google.com/file/d/..." required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+            </div>
+
+            <button type="submit" style="background: #8b5cf6; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; margin-top: 6px; cursor: pointer;">
+                🚀 Submit Assignment
+            </button>
+        </form>
+    </div>
+</div>
 
 
             <!-- Dedicated Lab Manual Upload Modal -->
