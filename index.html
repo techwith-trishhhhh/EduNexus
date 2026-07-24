@@ -1,498 +1,995 @@
 <!DOCTYPE html>
+
 <html lang="en" class="light">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>EduNexus | Connecting Bengal Engineers</title>
+
     <meta name="google-site-verification" content="z-AME0Gvzw9g6dB79LExHl5EvYzvxJYXRavHuESJkQY" />
+
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+
+
     <!-- FontAwesome Icons -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
+   
+
     <!-- Custom CSS -->
+
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
+
+
     <!-- NAVBAR -->
+
     <header class="navbar">
+
         <div class="nav-container">
+
             <div class="brand-logo">
+
                 <img src="WhatsApp Image 2026-07-23 at 9.55.32 AM.jpeg" alt="EduNexus Logo" class="logo-img" id="navLogo">
+
                 <div class="brand-info">
+
                     <span class="brand-name">Edu<span class="highlight">Nexus</span></span>
+
                     <span class="tagline">Connecting Bengal Engineers</span>
+
                 </div>
+
             </div>
+
+
 
             <nav class="nav-links">
+
                 <a href="#colleges" class="nav-item active"><i class="fa-solid fa-university"></i> Colleges</a>
+
                 <a href="#academics" class="nav-item"><i class="fa-solid fa-book-bookmark"></i> Academics</a>
+
                 <a href="#students" class="nav-item"><i class="fa-solid fa-users-viewfinder"></i> Peer Finder</a>
+
                 <a href="#communities" class="nav-item"><i class="fa-solid fa-comments"></i> Communities</a>
+
                 <a href="#events" class="nav-item"><i class="fa-solid fa-trophy"></i> Events & Hacks</a>
+
                 <a href="#placements" class="nav-item"><i class="fa-solid fa-briefcase"></i> Placements</a>
+
                 <a href="#lost-found" class="nav-item"><i class="fa-solid fa-box-open"></i> Lost & Found</a>
+
             </nav>
 
+
+
             <div class="nav-controls">
+
                 <button id="themeToggleBtn" class="control-btn" title="Toggle Mode">
+
                     <i class="fa-solid fa-moon" id="themeIcon"></i>
+
                 </button>
 
+
+
                 <div id="google_translate_element" class="lang-dropdown">
+
                     <i class="fa-solid fa-globe"></i>
+
                     <select id="langSelect">
+
                          <option value="en">English</option>
+
                          <option value="bn">বাংলা (Bengali)</option>
+
                          <option value="hi">हिन्दी (Hindi)</option>
+
                     </select>
+
                 </div>
+
+
 
                 <!-- Auth Container -->
+
       <div id="auth-container">
+
        
+
         <button id="login-btn" class="btn btn-primary">
+
           <i class="fa-solid fa-user-check"></i> Profile / Login
+
         </button>
 
-        
+
+
+       
+
         <div id="user-profile" class="user-profile hidden">
+
           <img id="user-avatar" src="" alt="User Avatar" class="profile-avatar">
+
           <span id="user-name" class="profile-name"></span>
+
           <button id="logout-btn" class="btn-logout" title="Logout">
+
             <i class="fa-solid fa-right-from-bracket"></i>
+
           </button>
+
         </div>
+
       </div>
+
             </div>
+
         </div>
+
     </header>
 
+
+
     <!-- HERO BANNER -->
+
     <section class="hero-section">
+
         <div class="hero-content">
+
             <!-- Example in Hero Section -->
+
 <span class="hero-badge" data-i18n="heroBadge"><i class="fa-solid fa-bolt"></i> West Bengal's Premier Student Network</span>
+
 <h1 data-i18n="heroTitle">Empowering West Bengal's <br><span class="gradient-text">Engineering Ecosystem</span></h1>
+
 <p data-i18n="heroDesc">Explore Colleges, Subject-Wise PYQs, Cross-College Skill Hubs, Direct Peer Messaging & Placement Intelligence in one single platform.</p>
+
             <div class="hero-actions">
+
                 <a href="#students" class="btn btn-orange"><i class="fa-solid fa-user-plus"></i> Find Bengal Peers</a>
+
                 <a href="#academics" class="btn btn-outline"><i class="fa-solid fa-folder-tree"></i> Academic Vault</a>
+
             </div>
+
         </div>
+
     </section>
 
+
+
     <!-- MAIN BODY CONTENT -->
+
     <main class="main-container">
 
+
+
         <!-- SECTION 1: ENGINEERING COLLEGES & DETAILS -->
+
         <section id="colleges" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-building-columns"></i> West Bengal Engineering Colleges</h2>
+
                     <p class="section-subtitle">Detailed profiles for WBJEE / JEE Main institutes across Bengal</p>
+
                 </div>
+
                 <input type="text" id="collegeSearchInput" placeholder="Search JU, IIEST, Heritage, Techno, MAKAUT..." class="search-input">
+
             </div>
 
+
+
             <div class="cards-grid">
+
                 <!-- College Card 1 -->
+
                 <div class="college-card">
+
                     <div class="card-header-badge govt">State University</div>
+
                     <h3>Jadavpur University (JU)</h3>
+
                     <p class="location"><i class="fa-solid fa-location-dot"></i> Jadavpur, Kolkata</p>
+
                     <div class="details-grid">
+
                         <div class="detail-item"><span>Courses:</span> B.E / B.Tech / M.E</div>
+
                         <div class="detail-item"><span>Branches:</span> CSE, IT, ETCE, EE, ME</div>
+
                         <div class="detail-item"><span>Fees:</span> ₹10,000 Total (4 Yrs)</div>
+
                         <div class="detail-item"><span>Highest Package:</span> <strong class="text-green">₹1.4 CPA</strong></div>
+
                         <div class="detail-item"><span>Avg Package:</span> <strong>₹21.5 LPA</strong></div>
+
                         <div class="detail-item"><span>Hostel:</span> Available (Boys/Girls)</div>
+
                     </div>
+
                     <div class="card-footer-btns">
+
                         <a href="https://maps.google.com" target="_blank" class="btn btn-sm btn-secondary"><i class="fa-solid fa-map-location-dot"></i> View Map</a>
+
                         <button class="btn btn-sm btn-primary">Full College Page</button>
+
                     </div>
+
                 </div>
+
+
 
                 <!-- College Card 2 -->
+
                 <div class="college-card">
+
                     <div class="card-header-badge private">Autonomous / MAKAUT</div>
+
                     <h3>Heritage Institute of Technology (HIT)</h3>
+
                     <p class="location"><i class="fa-solid fa-location-dot"></i> Anandapur, Kolkata</p>
+
                     <div class="details-grid">
+
                         <div class="detail-item"><span>Courses:</span> B.Tech / MCA / M.Tech</div>
+
                         <div class="detail-item"><span>Branches:</span> CSE, IT, CSBS, ECE, AEIE</div>
+
                         <div class="detail-item"><span>Fees:</span> ₹58,000 / Semester</div>
+
                         <div class="detail-item"><span>Highest Package:</span> <strong class="text-green">₹45 LPA</strong></div>
+
                         <div class="detail-item"><span>Avg Package:</span> <strong>₹6.2 LPA</strong></div>
+
                         <div class="detail-item"><span>Hostel:</span> On Campus Available</div>
+
                     </div>
+
                     <div class="card-footer-btns">
+
                         <a href="https://maps.google.com" target="_blank" class="btn btn-sm btn-secondary"><i class="fa-solid fa-map-location-dot"></i> View Map</a>
+
                         <button class="btn btn-sm btn-primary">Full College Page</button>
+
                     </div>
+
                 </div>
+
             </div>
+
         </section>
+
+
 
         <!-- SECTION 2: ACADEMIC RESOURCE HIERARCHY -->
+
         <section id="academics" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-sitemap"></i> Academic Resource Hierarchy Vault</h2>
+
                     <p class="section-subtitle">Structure: College $\rightarrow$ Department $\rightarrow$ Semester $\rightarrow$ Subject $\rightarrow$ Vault</p>
+
                 </div>
+
             </div>
+
+
 
             <div class="academic-tree-container">
+
                 <div class="tree-filters">
+
                     <select class="tree-select" id="selectCollege">
+
                         <option>Select College: KGEC / JU / HIT / Techno</option>
+
                     </select>
+
                     <select class="tree-select" id="selectDept">
+
                         <option>Select Dept: Information Technology (IT)</option>
+
                         <option>Computer Science & Engg (CSE)</option>
+
                     </select>
+
                     <select class="tree-select" id="selectSem">
+
                         <option>Select Semester: Semester 2</option>
+
                         <option>Semester 3</option>
+
                     </select>
+
                 </div>
+
+
 
                 <div class="vault-items-grid">
+
                     <div class="vault-card"><i class="fa-solid fa-file-lines icon-blue"></i> <h4>Handwritten Notes</h4> <span class="count">142 Files</span></div>
+
                     <div class="vault-card"><i class="fa-solid fa-clock-rotate-left icon-orange"></i> <h4>MAKAUT / JU PYQs</h4> <span class="count">85 Files</span></div>
+
                     <div class="vault-card"><i class="fa-solid fa-flask icon-green"></i> <h4>Lab Manuals</h4> <span class="count">38 Files</span></div>
+
                     <div class="vault-card"><i class="fa-solid fa-pen-to-square icon-purple"></i> <h4>Assignments</h4> <span class="count">64 Files</span></div>
+
                     <div class="vault-card"><i class="fa-solid fa-book icon-gold"></i> <h4>Reference Books (PDF)</h4> <span class="count">29 Books</span></div>
+
                 </div>
+
             </div>
+
         </section>
+
+
 
         <!-- SECTION 3: LINKEDIN-STYLE PEER FINDER -->
+
         <section id="students" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-users-viewfinder"></i> Bengal Peer Finder & Direct Messaging</h2>
+
                     <p class="section-subtitle">Find students by college, branch, or skills and connect directly</p>
+
                 </div>
+
             </div>
+
+
 
             <div class="peer-finder-layout">
+
                 <div class="peers-grid">
-                    <div class="peer-card">
-                        <div class="peer-header">
-                            <div class="peer-avatar">AM</div>
-                            <div>
-                                <h4>Arpan Mukherjee</h4>
-                                <p class="peer-college">Jadavpur University • CSE 3rd Year</p>
-                            </div>
-                        </div>
-                        <div class="peer-tags">
-                            <span>React</span><span>Node.js</span><span>Web3</span>
-                        </div>
-                        <button onclick="openDirectMessage('Arpan Mukherjee')" class="btn btn-sm btn-orange w-100"><i class="fa-solid fa-paper-plane"></i> Send Direct Message</button>
-                    </div>
 
                     <div class="peer-card">
+
                         <div class="peer-header">
-                            <div class="peer-avatar orange">SR</div>
+
+                            <div class="peer-avatar">AM</div>
+
                             <div>
-                                <h4>Sneha Roy</h4>
-                                <p class="peer-college">Heritage Institute • IT 2nd Year</p>
+
+                                <h4>Arpan Mukherjee</h4>
+
+                                <p class="peer-college">Jadavpur University • CSE 3rd Year</p>
+
                             </div>
+
                         </div>
+
                         <div class="peer-tags">
-                            <span>Python</span><span>AI / ML</span><span>DSA</span>
+
+                            <span>React</span><span>Node.js</span><span>Web3</span>
+
                         </div>
-                        <button onclick="openDirectMessage('Sneha Roy')" class="btn btn-sm btn-orange w-100"><i class="fa-solid fa-paper-plane"></i> Send Direct Message</button>
+
+                        <button onclick="openDirectMessage('Arpan Mukherjee')" class="btn btn-sm btn-orange w-100"><i class="fa-solid fa-paper-plane"></i> Send Direct Message</button>
+
                     </div>
+
+
+
+                    <div class="peer-card">
+
+                        <div class="peer-header">
+
+                            <div class="peer-avatar orange">SR</div>
+
+                            <div>
+
+                                <h4>Sneha Roy</h4>
+
+                                <p class="peer-college">Heritage Institute • IT 2nd Year</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="peer-tags">
+
+                            <span>Python</span><span>AI / ML</span><span>DSA</span>
+
+                        </div>
+
+                        <button onclick="openDirectMessage('Sneha Roy')" class="btn btn-sm btn-orange w-100"><i class="fa-solid fa-paper-plane"></i> Send Direct Message</button>
+
+                    </div>
+
                 </div>
+
+
 
                 <!-- DIRECT MESSAGE BOX SIMULATOR -->
+
                 <div class="direct-chat-box" id="dmBox">
+
                     <div class="chat-header">
+
                         <h4 id="dmRecipientTitle"><i class="fa-solid fa-circle text-green"></i> Chat with Arpan Mukherjee</h4>
+
                     </div>
+
                     <div class="chat-body" id="dmMessages">
+
                         <div class="msg received"><p>Hi! I saw your post regarding GATE preparation materials. Can we collaborate?</p></div>
+
                     </div>
+
                     <div class="chat-footer">
+
                         <input type="text" id="dmInput" placeholder="Type your message...">
+
                         <button onclick="sendDirectMessage()" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+
                     </div>
+
                 </div>
+
             </div>
+
         </section>
+
+
 
         <!-- SECTION 4 & 5: COMMUNITIES & CHAT SYSTEM TYPES -->
+
         <section id="communities" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-comments"></i> Student Communities & Specialized Chat Hubs</h2>
+
                     <p class="section-subtitle">College-Specific Rooms & Cross-College Skill Channels</p>
+
                 </div>
+
             </div>
+
+
 
             <div class="community-layout">
+
                 <div class="community-sidebar">
+
                     <div class="group-category">College Communities</div>
+
                     <ul class="community-list">
+
                         <li class="active"><i class="fa-solid fa-hashtag"></i> Techno Main Community</li>
+
                         <li><i class="fa-solid fa-hashtag"></i> Heritage Community</li>
+
                         <li><i class="fa-solid fa-hashtag"></i> NSEC Community</li>
+
                     </ul>
+
+
 
                     <div class="group-category mt-15">Cross-College Skill Hubs 🌟</div>
+
                     <ul class="community-list">
+
                         <li><i class="fa-brands fa-java"></i> Java & DSA</li>
+
                         <li><i class="fa-brands fa-python"></i> Python & AI/ML</li>
+
                         <li><i class="fa-solid fa-code"></i> Web Development</li>
+
                         <li><i class="fa-solid fa-graduation-cap"></i> GATE & CAT Prep</li>
+
                         <li><i class="fa-solid fa-rocket"></i> Startups & Hackathons</li>
+
                     </ul>
 
+
+
                     <div class="group-category mt-15">Chat Types Supported</div>
+
                     <div class="chat-type-pills">
+
                         <span>Direct Msg</span><span>Group Chat</span><span>Department Chat</span><span>Hackathon Team</span><span>Club Chat</span>
+
                     </div>
+
                 </div>
+
+
 
                 <div class="community-chat-window">
+
                     <div class="chat-feed-header">
+
                         <h4># Techno-Main-Community <small>(2,450 Members)</small></h4>
+
                     </div>
+
                     <div class="feed-messages" id="communityFeed">
+
                         <div class="chat-msg">
+
                             <div class="avatar">RD</div>
+
                             <div class="msg-content">
+
                                 <span class="sender">Rohan Das <small>Techno Main • CSE 2nd Sem</small></span>
+
                                 <p>Anyone up for joining the upcoming Bengal TechHack? Looking for a frontend developer!</p>
+
                             </div>
+
                         </div>
+
                     </div>
+
                     <div class="chat-input-row">
+
                         <input type="text" id="commInput" placeholder="Message #Techno-Main-Community...">
+
                         <button onclick="sendCommunityMsg()" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+
                     </div>
+
                 </div>
+
             </div>
+
         </section>
+
+
 
         <!-- SECTION 7 & 8: EVENT HUB & HACKATHON FINDER -->
+
         <section id="events" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-trophy"></i> Engineering Event Hub & Hackathon Finder</h2>
+
                     <p class="section-subtitle">Never miss Hackathons, Coding Contests, Robotics & Fests</p>
+
                 </div>
+
             </div>
+
+
 
             <div class="cards-grid">
-                <div class="event-card">
-                    <div class="event-badge online">ONLINE HACKATHON</div>
-                    <h3>Bengal AI Innovation Sprint 2026</h3>
-                    <p class="event-org">Organized by Google Developer Student Clubs (GDSC WB)</p>
-                    <div class="event-details-list">
-                        <div><i class="fa-solid fa-trophy icon-gold"></i> Prize Pool: <strong>₹1,50,000</strong></div>
-                        <div><i class="fa-solid fa-users icon-blue"></i> Team Size: <strong>2 - 4 Members</strong></div>
-                        <div><i class="fa-solid fa-user-shield icon-purple"></i> Eligibility: <strong>All Bengal B.Tech Students</strong></div>
-                        <div><i class="fa-solid fa-hourglass-half icon-orange"></i> Deadline: <strong>August 28, 2026</strong></div>
-                    </div>
-                    <button class="btn btn-orange w-100 mt-15">Register Team Now</button>
-                </div>
 
                 <div class="event-card">
-                    <div class="event-badge offline">OFFLINE CODING CONTEST</div>
-                    <h3>Inter-College Algo-Code Rush</h3>
-                    <p class="event-org">Venue: Jadavpur University Main Campus</p>
+
+                    <div class="event-badge online">ONLINE HACKATHON</div>
+
+                    <h3>Bengal AI Innovation Sprint 2026</h3>
+
+                    <p class="event-org">Organized by Google Developer Student Clubs (GDSC WB)</p>
+
                     <div class="event-details-list">
-                        <div><i class="fa-solid fa-trophy icon-gold"></i> Prize Pool: <strong>₹50,000 + Swag Kits</strong></div>
-                        <div><i class="fa-solid fa-users icon-blue"></i> Team Size: <strong>Solo / Duo</strong></div>
-                        <div><i class="fa-solid fa-user-shield icon-purple"></i> Eligibility: <strong>1st - 4th Year Engineering</strong></div>
-                        <div><i class="fa-solid fa-hourglass-half icon-orange"></i> Deadline: <strong>September 05, 2026</strong></div>
+
+                        <div><i class="fa-solid fa-trophy icon-gold"></i> Prize Pool: <strong>₹1,50,000</strong></div>
+
+                        <div><i class="fa-solid fa-users icon-blue"></i> Team Size: <strong>2 - 4 Members</strong></div>
+
+                        <div><i class="fa-solid fa-user-shield icon-purple"></i> Eligibility: <strong>All Bengal B.Tech Students</strong></div>
+
+                        <div><i class="fa-solid fa-hourglass-half icon-orange"></i> Deadline: <strong>August 28, 2026</strong></div>
+
                     </div>
-                    <button class="btn btn-primary w-100 mt-15">Register Solo / Team</button>
+
+                    <button class="btn btn-orange w-100 mt-15">Register Team Now</button>
+
                 </div>
+
+
+
+                <div class="event-card">
+
+                    <div class="event-badge offline">OFFLINE CODING CONTEST</div>
+
+                    <h3>Inter-College Algo-Code Rush</h3>
+
+                    <p class="event-org">Venue: Jadavpur University Main Campus</p>
+
+                    <div class="event-details-list">
+
+                        <div><i class="fa-solid fa-trophy icon-gold"></i> Prize Pool: <strong>₹50,000 + Swag Kits</strong></div>
+
+                        <div><i class="fa-solid fa-users icon-blue"></i> Team Size: <strong>Solo / Duo</strong></div>
+
+                        <div><i class="fa-solid fa-user-shield icon-purple"></i> Eligibility: <strong>1st - 4th Year Engineering</strong></div>
+
+                        <div><i class="fa-solid fa-hourglass-half icon-orange"></i> Deadline: <strong>September 05, 2026</strong></div>
+
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-15">Register Solo / Team</button>
+
+                </div>
+
             </div>
+
         </section>
+
+
 
         <!-- SECTION 9 & 10: INTERNSHIP BOARD & PLACEMENT HUB -->
+
         <section id="placements" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-briefcase"></i> Internship Board & Placement Intelligence Hub</h2>
+
                     <p class="section-subtitle">Company OA Questions, Interview Experiences, ATS Resume Guides & Opportunities</p>
+
                 </div>
+
             </div>
+
+
 
             <div class="tabs-header">
+
                 <button class="tab-btn active">Internship Board</button>
+
                 <button class="tab-btn">Company OA Questions</button>
+
                 <button class="tab-btn">Interview Experiences</button>
+
                 <button class="tab-btn">ATS Resume & Salary Trends</button>
+
             </div>
+
+
 
             <div class="table-responsive mt-15">
+
                 <table class="data-table">
+
                     <thead>
+
                         <tr>
+
                             <th>Company / Startup</th>
+
                             <th>Role / Type</th>
+
                             <th>Target Branch/Year</th>
+
                             <th>Stipend / CTC</th>
+
                             <th>Action</th>
+
                         </tr>
+
                     </thead>
+
                     <tbody>
+
                         <tr>
+
                             <td><strong>TCS Digital / Ninja</strong> <br><small>IT Major</small></td>
+
                             <td>Placement Drive (OA Prep)</td>
+
                             <td>All B.Tech 2026 Passouts</td>
+
                             <td>7.0 LPA - 3.6 LPA</td>
+
                             <td><button class="btn btn-sm btn-secondary">View OA Questions</button></td>
+
                         </tr>
+
                         <tr>
+
                             <td><strong>Kolkata Web Tech Startup</strong> <br><small>Local Research Opp</small></td>
+
                             <td>Full-Stack Developer Intern</td>
+
                             <td>2nd & 3rd Year B.Tech</td>
+
                             <td>₹15,000 / Month</td>
+
                             <td><button class="btn btn-sm btn-primary">Apply Opportunity</button></td>
+
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
+
+
 
         <!-- SECTION 11: CAMPUS LOST & FOUND -->
+
         <section id="lost-found" class="section-block">
+
             <div class="section-header">
+
                 <div>
+
                     <h2><i class="fa-solid fa-box-open"></i> Campus Lost & Found Board</h2>
+
                     <p class="section-subtitle">Report or reclaim lost ID Cards, Laptops, Calculators, Wallets & Keys</p>
+
                 </div>
+
                 <button class="btn btn-orange"><i class="fa-solid fa-plus"></i> Report Lost Item</button>
+
             </div>
+
+
 
             <div class="cards-grid">
-                <div class="lost-card">
-                    <span class="status-tag red">LOST</span>
-                    <h3>Casio Scientific Calculator (fx-991EX)</h3>
-                    <p class="location-text"><i class="fa-solid fa-location-pin"></i> Heritage Lab 3, 2nd Floor</p>
-                    <p class="desc">Lost during Physics practical exam on Monday. Has name initials 'A.M' written behind.</p>
-                    <button class="btn btn-sm btn-outline-dark w-100 mt-10">Claim / Contact Owner</button>
-                </div>
 
                 <div class="lost-card">
-                    <span class="status-tag green">FOUND</span>
-                    <h3>College ID Card & Lanyard</h3>
-                    <p class="location-text"><i class="fa-solid fa-location-pin"></i> JU Central Library Gate</p>
-                    <p class="desc">Found near reading room. Deposited at Library Security desk.</p>
-                    <button class="btn btn-sm btn-outline-dark w-100 mt-10">Contact Finder</button>
+
+                    <span class="status-tag red">LOST</span>
+
+                    <h3>Casio Scientific Calculator (fx-991EX)</h3>
+
+                    <p class="location-text"><i class="fa-solid fa-location-pin"></i> Heritage Lab 3, 2nd Floor</p>
+
+                    <p class="desc">Lost during Physics practical exam on Monday. Has name initials 'A.M' written behind.</p>
+
+                    <button class="btn btn-sm btn-outline-dark w-100 mt-10">Claim / Contact Owner</button>
+
                 </div>
+
+
+
+                <div class="lost-card">
+
+                    <span class="status-tag green">FOUND</span>
+
+                    <h3>College ID Card & Lanyard</h3>
+
+                    <p class="location-text"><i class="fa-solid fa-location-pin"></i> JU Central Library Gate</p>
+
+                    <p class="desc">Found near reading room. Deposited at Library Security desk.</p>
+
+                    <button class="btn btn-sm btn-outline-dark w-100 mt-10">Contact Finder</button>
+
+                </div>
+
             </div>
+
         </section>
+
+
 
     </main>
 
+
+
     <!-- AUTHENTICATION / PROFILE MODAL -->
+
     <div id="authModal" class="modal-backdrop">
+
         <div class="modal-box">
+
             <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+
             <div class="modal-header">
+
                 <h2>Join EduNexus Network</h2>
+
                 <p>Create your Bengal Engineering Student Identity</p>
+
             </div>
 
+
+
             <button class="google-btn">
+
                 <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+
                 Sign in with College / Personal Google Account
+
             </button>
+
+
 
             <div class="divider"><span>OR REGISTRATION FORM</span></div>
 
+
+
             <form class="auth-form" onsubmit="event.preventDefault(); alert('Profile Created Successfully!'); closeModal('authModal');">
+
                 <div class="form-group">
+
                     <label>Full Name</label>
+
                     <input type="text" placeholder="e.g. Rahul Sen" required>
+
                 </div>
+
                 <div class="form-row">
+
                     <div class="form-group">
+
                         <label>College</label>
+
                         <input type="text" placeholder="e.g. JU, Heritage, Techno" required>
+
                     </div>
+
                     <div class="form-group">
+
                         <label>Department</label>
+
                         <input type="text" placeholder="e.g. IT, CSE, ECE" required>
+
                     </div>
+
                 </div>
+
                 <button type="submit" class="btn btn-orange w-100 mt-10">Complete Registration</button>
+
             </form>
+
         </div>
+
     </div>
 
+
+
     <!-- Custom JS Script -->
+
     <script src="app.js"></script>
-    
+
+   
+
  <!-- Firebase & Google Login Script -->
+
 <script type="module">
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
+
+
   // Your Firebase Config
+
   const firebaseConfig = {
+
     apiKey: "AIzaSyD-PS3LeirfgLratEWb-7oGDZiJJeXqfS4",
+
     authDomain: "edunexus-8a224.firebaseapp.com",
+
     projectId: "edunexus-8a224",
+
     storageBucket: "edunexus-8a224.firebasestorage.app",
+
     messagingSenderId: "362136719863",
+
     appId: "1:362136719863:web:6b917a8b2ea0bd42329ef2",
+
     measurementId: "G-HV90FWZK7P"
+
   };
 
+
+
   // Initialize
+
   const app = initializeApp(firebaseConfig);
+
   const auth = getAuth(app);
+
   const provider = new GoogleAuthProvider();
+
+
 
   const loginBtn = document.getElementById("login-btn");
 
+
+
   // Click event for Google Login
+
   if (loginBtn) {
+
     loginBtn.addEventListener("click", () => {
+
       // User type check: Login or Logout
+
       if (auth.currentUser) {
+
         signOut(auth).then(() => {
+
           alert("Logged out successfully!");
+
           location.reload();
+
         });
+
       } else {
+
         signInWithPopup(auth, provider)
+
           .then((result) => {
+
             const user = result.user;
+
             alert("Welcome, " + user.displayName + "!");
+
           })
+
           .catch((error) => {
+
             console.error("Login failed:", error);
+
           });
+
       }
+
     });
+
   }
 
+
+
   // Update button UI based on login status
+
   onAuthStateChanged(auth, (user) => {
+
     if (user && loginBtn) {
+
       loginBtn.innerHTML = `<span>👤 ${user.displayName.split(" ")[0]}</span>`;
+
     } else if (loginBtn) {
+
       loginBtn.innerHTML = `Profile / Login`;
+
     }
+
   });
-</script>   
+
+</script>  
+
 </body>
-</html>
+
+</html>>
