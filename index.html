@@ -443,18 +443,17 @@
                     </div>
 
                     <div class="chat-body" id="dmMessages">
+    <div class="msg received">
+        <p>Hi! I saw your post regarding GATE preparation materials. Can we collaborate?</p>
+    </div>
+</div>
 
-                        <div class="msg received"><p>Hi! I saw your post regarding GATE preparation materials. Can we collaborate?</p></div>
-
-                    </div>
-
-                    <div class="chat-footer">
-
-                        <input type="text" id="dmInput" placeholder="Type your message...">
-
-                        <button onclick="sendDirectMessage()" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
-
-                    </div>
+<div class="chat-footer">
+    <input id="chatInput" type="text" placeholder="Type your message...">
+    <button id="chatSendBtn" class="btn btn-primary">
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
+</div>
 
                 </div>
 
@@ -878,7 +877,7 @@
 
     <!-- Custom JS Script -->
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 
    
 
