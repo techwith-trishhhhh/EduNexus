@@ -20,6 +20,33 @@ themeToggleBtn.addEventListener('click', () => {
     }
 });
 
+
+// Dark Theme Toggle Logic
+const themeToggleBtn = document.getElementById("theme-toggle") || document.querySelector(".fa-moon, .fa-sun")?.parentElement; 
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", () => {
+    const htmlElement = document.documentElement;
+    
+    
+    if (htmlElement.classList.contains("dark")) {
+      htmlElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    } else {
+      htmlElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    }
+  });
+}
+
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+});
+
 // Load saved theme
 if (localStorage.getItem('edunexus-theme') === 'dark') {
     htmlTag.classList.remove('light');
@@ -228,7 +255,7 @@ if (logoutBtn) {
   });
 }
 
-// ইউজারের স্টেট চেক ও ছবি জেনারেট করার লজিক
+
 onAuthStateChanged(auth, (user) => {
   if (user) {
     if (loginBtn) loginBtn.classList.add("hidden");
@@ -240,7 +267,7 @@ onAuthStateChanged(auth, (user) => {
 
     if (userAvatar) {
       const name = user.displayName || "User";
-      // ইউজারের গুগল ফটো থাকলে সেটা, না থাকলে নামের প্রথম অক্ষরের চমৎকার অবতার দেখাবে
+      
       userAvatar.src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366f1&color=fff&bold=true`;
 
       userAvatar.onerror = () => {
