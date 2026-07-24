@@ -375,3 +375,164 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// ==========================================
+// ACADEMIC VAULT RESOURCE UPLOAD LOGIC
+// ==========================================
+const openModalBtn = document.getElementById('openUploadModalBtn');
+const closeModalBtn = document.getElementById('closeUploadModalBtn');
+const uploadModal = document.getElementById('uploadModal');
+const uploadForm = document.getElementById('resourceUploadForm');
+
+if (openModalBtn && uploadModal) {
+    openModalBtn.addEventListener('click', () => {
+        uploadModal.style.display = 'flex';
+    });
+}
+
+if (closeModalBtn && uploadModal) {
+    closeModalBtn.addEventListener('click', () => {
+        uploadModal.style.display = 'none';
+    });
+}
+
+if (uploadForm) {
+    uploadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const title = document.getElementById('resTitle').value;
+        const category = document.getElementById('resCategory').value;
+        const semester = document.getElementById('resSemester').value;
+        const link = document.getElementById('resLink').value;
+
+        try {
+            await addDoc(collection(db, "resources"), {
+                title: title,
+                category: category,
+                semester: semester,
+                link: link,
+                uploadedBy: auth.currentUser ? (auth.currentUser.displayName || "Anonymous Student") : "Guest User",
+                createdAt: new Date()
+            });
+
+            alert("🎉 Resource uploaded successfully!");
+            uploadForm.reset();
+            uploadModal.style.display = 'none';
+        } catch (err) {
+            console.error("Error uploading resource:", err);
+            alert("Upload failed. Please try again.");
+        }
+    });
+}
+
+
+// ==========================================
+// ASSIGNMENT & RESOURCE MODAL SYSTEM
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    // Elements
+    const assignmentsCard = document.getElementById('assignmentsCard');
+    const assignmentsModal = document.getElementById('assignmentsViewModal');
+    const closeAssignmentsModalBtn = document.getElementById('closeAssignmentsModalBtn');
+    
+    const uploadFromAssignmentsBtn = document.getElementById('uploadFromAssignmentsBtn');
+    const assignUploadModal = document.getElementById('assignmentUploadModal');
+    const closeAssignmentUploadBtn = document.getElementById('closeAssignmentUploadBtn');
+    
+    const openModalBtn = document.getElementById('openUploadModalBtn');
+    const uploadModal = document.getElementById('uploadModal');
+    const closeModalBtn = document.getElementById('closeUploadModalBtn');
+
+    // 1. Open Assignments View Modal
+    if (assignmentsCard && assignmentsModal) {
+        assignmentsCard.style.cursor = 'pointer';
+        assignmentsCard.addEventListener('click', () => {
+            assignmentsModal.style.display = 'flex';
+        });
+    }
+
+    // Close Assignments View Modal
+    if (closeAssignmentsModalBtn && assignmentsModal) {
+        closeAssignmentsModalBtn.addEventListener('click', () => {
+            assignmentsModal.style.display = 'none';
+        });
+    }
+
+    // 2. Open Dedicated Assignment Upload Form from Popup
+    if (uploadFromAssignmentsBtn && assignUploadModal) {
+        uploadFromAssignmentsBtn.addEventListener('click', () => {
+            if (assignmentsModal) assignmentsModal.style.display = 'none';
+            assignUploadModal.style.display = 'flex';
+        });
+    }
+
+    // Close Assignment Upload Form
+    if (closeAssignmentUploadBtn && assignUploadModal) {
+        closeAssignmentUploadBtn.addEventListener('click', () => {
+            assignUploadModal.style.display = 'none';
+        });
+    }
+
+    // 3. General Resource Upload Modal (Books/Notes)
+    if (openModalBtn && uploadModal) {
+        openModalBtn.addEventListener('click', () => {
+            uploadModal.style.display = 'flex';
+        });
+    }
+
+    if (closeModalBtn && uploadModal) {
+        closeModalBtn.addEventListener('click', () => {
+            uploadModal.style.display = 'none';
+        });
+    }
+});
+
+// Dedicated Assignment Upload Modal Open/Close Logic
+const assignModal = document.getElementById('assignmentUploadModal');
+const openAssignBtn = document.getElementById('openAssignmentModalBtn');
+const closeAssignBtn = document.getElementById('closeAssignmentUploadBtn');
+
+// বাটন ক্লিক করলে Modal খুলবে
+if (openAssignBtn && assignModal) {
+    openAssignBtn.addEventListener('click', () => {
+        assignModal.style.display = 'flex';
+    });
+}
+
+// ✕ ক্রসে ক্লিক করলে Modal বন্ধ হবে
+if (closeAssignBtn && assignModal) {
+    closeAssignBtn.addEventListener('click', () => {
+        assignModal.style.display = 'none';
+    });
+}
+
+// স্ক্রিনের বাইরে ফাঁকা জায়গায় ক্লিক করলেও বন্ধ হবে
+window.addEventListener('click', (e) => {
+    if (e.target === assignModal) {
+        assignModal.style.display = 'none';
+    }
+});
+
+
+// Lab Manual Modal Logic
+const labModal = document.getElementById('labUploadModal');
+const openLabBtn = document.getElementById('openLabModalBtn');
+const closeLabBtn = document.getElementById('closeLabUploadBtn');
+
+if (openLabBtn && labModal) {
+    openLabBtn.addEventListener('click', () => {
+        labModal.style.display = 'flex';
+    });
+}
+
+if (closeLabBtn && labModal) {
+    closeLabBtn.addEventListener('click', () => {
+        labModal.style.display = 'none';
+    });
+}
+
+window.addEventListener('click', (e) => {
+    if (e.target === labModal) {
+        labModal.style.display = 'none';
+    }
+});
