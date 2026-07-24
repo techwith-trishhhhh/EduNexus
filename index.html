@@ -884,111 +884,29 @@
 
  <!-- Firebase & Google Login Script -->
 
-<script type="module">
+<!-- Auth Modal Popup -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-6 w-11/12 max-w-md shadow-2xl text-center relative">
+            <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-xl font-bold">&times;</button>
+            
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome to EduNexus</h2>
+            <p class="text-sm text-gray-600 mb-6">Connect with Bengal's Engineering Ecosystem</p>
 
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+            <div class="space-y-3">
+                <button onclick="handleGoogleLogin()" class="w-full flex items-center justify-center gap-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-2.5 px-4 rounded-xl transition duration-200 shadow-sm">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
+                    Continue with Google
+                </button>
 
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+                <button onclick="handleGuestLogin()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-4 rounded-xl transition duration-200">
+                    👤 Continue as Guest
+                </button>
+            </div>
+        </div>
+    </div>
 
-
-
-  // Your Firebase Config
-
-  const firebaseConfig = {
-
-    apiKey: "AIzaSyD-PS3LeirfgLratEWb-7oGDZiJJeXqfS4",
-
-    authDomain: "edunexus-8a224.firebaseapp.com",
-
-    projectId: "edunexus-8a224",
-
-    storageBucket: "edunexus-8a224.firebasestorage.app",
-
-    messagingSenderId: "362136719863",
-
-    appId: "1:362136719863:web:6b917a8b2ea0bd42329ef2",
-
-    measurementId: "G-HV90FWZK7P"
-
-  };
-
-
-
-  // Initialize
-
-  const app = initializeApp(firebaseConfig);
-
-  const auth = getAuth(app);
-
-  const provider = new GoogleAuthProvider();
-
-
-
-  const loginBtn = document.getElementById("login-btn");
-
-
-
-  // Click event for Google Login
-
-  if (loginBtn) {
-
-    loginBtn.addEventListener("click", () => {
-
-      // User type check: Login or Logout
-
-      if (auth.currentUser) {
-
-        signOut(auth).then(() => {
-
-          alert("Logged out successfully!");
-
-          location.reload();
-
-        });
-
-      } else {
-
-        signInWithPopup(auth, provider)
-
-          .then((result) => {
-
-            const user = result.user;
-
-            alert("Welcome, " + user.displayName + "!");
-
-          })
-
-          .catch((error) => {
-
-            console.error("Login failed:", error);
-
-          });
-
-      }
-
-    });
-
-  }
-
-
-
-  // Update button UI based on login status
-
-  onAuthStateChanged(auth, (user) => {
-
-    if (user && loginBtn) {
-
-      loginBtn.innerHTML = `<span>👤 ${user.displayName.split(" ")[0]}</span>`;
-
-    } else if (loginBtn) {
-
-      loginBtn.innerHTML = `Profile / Login`;
-
-    }
-
-  });
-
-</script>  
+    <!-- Main JS Link -->
+    <script type="module" src="app.js"></script>  
 
 </body>
 
