@@ -61,8 +61,23 @@ window.handleLogout = function() {
 
 
 // ==========================================
-// 3. BENGAL PEER FINDER (REALTIME FETCH)
+// 3. BENGAL PEER FINDER (REALTIME FETCH & NAVIGATION)
 // ==========================================
+// Peer Card 'Chat' Button Event Handler (Alert সরানো হয়েছে)
+window.connectWithPeer = function(peerName) {
+    const chatInput = document.getElementById('chatInput');
+    const chatSection = document.getElementById('students') || document.querySelector('.chat-footer') || document.getElementById('dmMessages');
+
+    if (chatSection) {
+        chatSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    if (chatInput) {
+        chatInput.focus();
+        chatInput.placeholder = `Message to ${peerName}...`;
+    }
+};
+
 function loadPeerList() {
     const peerGrid = document.querySelector(".peer-cards-container") || document.querySelector(".cards-grid"); 
     if (!peerGrid) return;
@@ -88,7 +103,7 @@ function loadPeerList() {
                 <div class="flex flex-wrap gap-1 text-xs">
                     ${peer.skills ? peer.skills.map(s => `<span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md">${s}</span>`).join('') : ''}
                 </div>
-                <button class="w-100 mt-2 bg-orange-500 text-white text-xs py-1.5 rounded-lg font-medium hover:bg-orange-600" onclick="alert('Connecting with ${peer.name}...')">Chat</button>
+                <button class="w-100 mt-2 bg-orange-500 text-white text-xs py-1.5 rounded-lg font-medium hover:bg-orange-600" onclick="window.connectWithPeer('${peer.name || 'Student'}')">Chat</button>
             `;
             peerGrid.appendChild(card);
         });
@@ -175,14 +190,7 @@ if (lostFoundContainer) {
 
 
 // ==========================================
-// 5. INITIALIZE ON DOM LOAD
-// ==========================================
-document.addEventListener("DOMContentLoaded", () => {
-    loadPeerList();
-});
-
-// ==========================================
-// REAL-TIME DIRECT MESSAGING (MODULE COMPATIBLE)
+// 5. REAL-TIME DIRECT MESSAGING BACKEND
 // ==========================================
 window.sendDirectMessage = async function() {
     const chatInputBtn = document.getElementById('chatInput');
@@ -192,59 +200,14 @@ window.sendDirectMessage = async function() {
     const text = chatInputBtn.value.trim();
     if (!text) return;
 
-    // ১. স্ক্রিনে মেসেজটি দেখানোর জন্য (UI Update)
-    if (chatMessagesContainer) {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = "msg sent"; // আপনার CSS স্টাইল অনুযায়ী
-        msgDiv.innerHTML = `<p>${text}</p>`;
-        chatMessagesContainer.appendChild(msgDiv);
-        
-        // অটো স্ক্রোল নিচে নামানো
-        chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
-    }
-
-    chatInputBtn.value = ""; // Input Box খালি করা
-
-    // ২. Firestore Database-এ মেসেজ সেভ করা
-    try {
-        await addDoc(collection(db, "chats"), {
-            message: text,
-            sender: auth.currentUser ? (auth.currentUser.displayName || "Guest Student") : "You",
-            createdAt: new Date()
-        });
-    } catch (err) {
-        console.error("Firestore Error:", err);
-    }
-};
-
-// Enter বাটন প্রেসের জন্য Event Listener
-document.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && e.target && e.target.id === 'chatInput') {
-        e.preventDefault();
-        window.sendDirectMessage();
-    }
-});
-
-// ==========================================
-// REAL-TIME DIRECT MESSAGING BACKEND
-// ==========================================
-const chatInputBtn = document.getElementById('chatInput');
-const sendMsgBtn = document.getElementById('chatSendBtn');
-const chatMessagesContainer = document.getElementById('dmMessages');
-
-async function sendDirectMessage() {
-    if (!chatInputBtn) return;
-    const text = chatInputBtn.value.trim();
-    if (!text) return;
-
     // ১. UI-তে তাৎক্ষণিক মেসেজ যোগ করা
     if (chatMessagesContainer) {
         const msgDiv = document.createElement('div');
-        msgDiv.className = "msg sent";
+        msgDiv.className = "msg sent"; 
         msgDiv.innerHTML = `<p>${text}</p>`;
         chatMessagesContainer.appendChild(msgDiv);
         
-        // অটো-স্ক্রোল একদম নিচে নেওয়ার জন্য
+        // অটো-স্ক্রোল নিচে নেওয়া
         chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
     }
 
@@ -259,20 +222,30 @@ async function sendDirectMessage() {
         });
         console.log("Message saved to Firestore successfully!");
     } catch (err) {
-        console.error("Error saving message to Firestore:", err);
+        console.error("Firestore Error:", err);
     }
-}
+};
 
-// Event Listeners (Button & Enter Key)
-if (sendMsgBtn) {
-    sendMsgBtn.addEventListener('click', sendDirectMessage);
-}
+// Event Listeners for Chat
+document.addEventListener('DOMContentLoaded', () => {
+    loadPeerList();
 
-if (chatInputBtn) {
-    chatInputBtn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
+    const sendMsgBtn = document.getElementById('chatSendBtn');
+    const chatInputBtn = document.getElementById('chatInput');
+
+    if (sendMsgBtn) {
+        sendMsgBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            sendDirectMessage();
-        }
-    });
-}
+            window.sendDirectMessage();
+        });
+    }
+
+    if (chatInputBtn) {
+        chatInputBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                window.sendDirectMessage();
+            }
+        });
+    }
+});
