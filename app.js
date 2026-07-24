@@ -63,7 +63,6 @@ window.handleLogout = function() {
 // ==========================================
 // 3. BENGAL PEER FINDER (REALTIME FETCH & NAVIGATION)
 // ==========================================
-// Peer Card 'Chat' Button Event Handler (Alert সরানো হয়েছে)
 window.connectWithPeer = function(peerName) {
     const chatInput = document.getElementById('chatInput');
     const chatSection = document.getElementById('students') || document.querySelector('.chat-footer') || document.getElementById('dmMessages');
@@ -107,6 +106,62 @@ function loadPeerList() {
             `;
             peerGrid.appendChild(card);
         });
+    });
+}
+
+
+// ==========================================
+// 3.5 DYNAMIC COLLEGE TO DEPARTMENT FILTERING
+// ==========================================
+const collegeDepartmentMap = {
+    "Jadavpur University": ["CSE", "IT", "ECE", "EE", "ME", "CE", "CHE", "PE", "MME", "FT", "BT"],
+    "University of Calcutta": ["CSE", "IT", "ECE", "EE", "CHE", "CT", "LT", "TT", "PST", "AEIE"],
+    "MAKAUT": ["CSE", "IT", "CSE-AIML", "CSE-DS", "AI"],
+    "KGEC": ["CSE", "IT", "ECE", "EE", "ME"],
+    "JGEC": ["CSE", "ECE", "EE", "ME", "CE"],
+    "CGEC": ["CSE", "ECE", "EE", "ME", "CE"],
+    "GCECT": ["CSE", "IT", "CT"],
+    "GCELT": ["CSE", "IT", "LT"],
+    "GCETTS": ["CSE", "IT", "TT"],
+    "GCETTB": ["CSE", "EE", "TT"],
+    "AOT": ["CSE", "IT", "ECE", "EE", "ME", "AEIE"],
+    "Heritage Institute of Technology": ["CSE", "IT", "ECE", "EE", "ME", "CE", "AEIE", "BT", "CHE", "CSBS", "CSE-AIML", "CSE-DS"],
+    "Techno Main Salt Lake": ["CSE", "IT", "ECE", "EE", "ME", "CE", "AEIE", "FT", "CSBS", "CSE-AIML", "CSE-DS", "CSE-IOT"],
+    "IEM": ["CSE", "IT", "ECE", "EE", "CSBS", "CSE-AIML"],
+    "Netaji Subhash Engineering College": ["CSE", "IT", "ECE", "EE", "ME", "CE", "AEIE", "CSE-AIML"],
+    "MSIT": ["CSE", "IT", "ECE", "EE", "ME", "CE"],
+    "Narula Institute of Technology": ["CSE", "IT", "ECE", "EE", "ME", "CE", "CSE-AIML"],
+    "GNIT": ["CSE", "IT", "ECE", "EE", "FT"],
+    "HIT Haldia": ["CSE", "IT", "ECE", "EE", "ME", "CE", "CHE", "BT", "FT", "AEIE"]
+};
+
+function setupCollegeDeptFilter() {
+    const collegeSelect = document.getElementById("selectCollege");
+    const deptSelect = document.getElementById("selectDept");
+
+    if (!collegeSelect || !deptSelect) return;
+
+    collegeSelect.addEventListener("change", function () {
+        const selectedCollege = this.value;
+        const availableDepts = collegeDepartmentMap[selectedCollege];
+
+        Array.from(deptSelect.options).forEach(option => {
+            if (!option.value) return;
+
+            const originalText = option.text.replace(" (Not Available)", "");
+
+            if (!selectedCollege || (availableDepts && availableDepts.includes(option.value))) {
+                option.disabled = false;
+                option.text = originalText;
+            } else {
+                option.disabled = true;
+                option.text = `${originalText} (Not Available)`;
+            }
+        });
+
+        if (deptSelect.selectedOptions[0] && deptSelect.selectedOptions[0].disabled) {
+            deptSelect.value = "";
+        }
     });
 }
 
@@ -226,9 +281,10 @@ window.sendDirectMessage = async function() {
     }
 };
 
-// Event Listeners for Chat
+// Event Listeners for Page Load
 document.addEventListener('DOMContentLoaded', () => {
     loadPeerList();
+    setupCollegeDeptFilter(); // ফিল্টারিং ইভেন্ট লিসেনার সেটআপ করবে
 
     const sendMsgBtn = document.getElementById('chatSendBtn');
     const chatInputBtn = document.getElementById('chatInput');

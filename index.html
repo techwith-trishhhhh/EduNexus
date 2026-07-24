@@ -306,29 +306,105 @@
 
                 <div class="tree-filters">
 
-                    <select class="tree-select" id="selectCollege">
+                    <select id="collegeSelect" class="form-select border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-medium focus:ring-2 focus:ring-blue-500 bg-white">
+    <option value="">Select College (All West Bengal Colleges)</option>
+    
+    <!-- Govt & Govt-Aided Colleges -->
+    <optgroup label="Government / Govt-Funded Colleges">
+        <option value="Jadavpur University">Jadavpur University (JU)</option>
+        <option value="University of Calcutta">University of Calcutta (CU)</option>
+        <option value="MAKAUT">Maulana Abul Kalam Azad University of Technology (MAKAUT)</option>
+        <option value="KGEC">Kalyani Government Engineering College (KGEC)</option>
+        <option value="JGEC">Jalpaiguri Government Engineering College (JGEC)</option>
+        <option value="CGEC">Cooch Behar Government Engineering College (CGEC)</option>
+        <option value="GCECT">Government College of Engineering and Ceramic Technology</option>
+        <option value="GCELT">Government College of Engineering and Leather Technology</option>
+        <option value="GCETTS">Government College of Engineering & Textile Technology, Serampore</option>
+        <option value="GCETTB">Government College of Engineering & Textile Technology, Berhampore</option>
+        <option value="AOT">Academy of Technology (AOT)</option>
+        <option value="KU">University of Kalyani</option>
+    </optgroup>
 
-                        <option>Select College: KGEC / JU / HIT / Techno</option>
-
-                    </select>
+    <!-- Private Colleges -->
+    <optgroup label="Private Engineering Colleges">
+        <option value="Techno Main Salt Lake">Techno Main Salt Lake (TMSL)</option>
+        <option value="Heritage Institute of Technology">Heritage Institute of Technology (HIT)</option>
+        <option value="IEM">Institute of Engineering & Management (IEM)</option>
+        <option value="Netaji Subhash Engineering College">Netaji Subhash Engineering College (NSEC)</option>
+        <option value="MSIT">Meghnad Saha Institute of Technology (MSIT)</option>
+        <option value="Narula Institute of Technology">Narula Institute of Technology (NIT)</option>
+        <option value="GNIT">Guru Nanak Institute of Technology (GNIT)</option>
+        <option value="FIEM">Future Institute of Engineering and Management (FIEM)</option>
+        <option value="St. Thomas">St. Thomas' College of Engineering & Technology</option>
+        <option value="JIS College of Engineering">JIS College of Engineering</option>
+        <option value="BP Poddar">B.P. Poddar Institute of Management & Technology</option>
+        <option value="BIT">Bengal Institute of Technology</option>
+        <option value="Camellia Institute of Technology">Camellia Institute of Technology</option>
+        <option value="HIT Haldia">Haldia Institute of Technology (HIT Haldia)</option>
+        <option value="BCET">Bengal College of Engineering and Technology</option>
+        <option value="Dr. B. C. Roy Engineering College">Dr. B. C. Roy Engineering College</option>
+        <option value="NSHM">NSHM Knowledge Campus</option>
+        <option value="Asansol Engineering College">Asansol Engineering College</option>
+        <option value="MCKV">MCKV Institute of Engineering</option>
+        <option value="Supreme Knowledge Foundation">Supreme Knowledge Foundation Group of Institutions</option>
+        <option value="Sanaka Educational Trust">Sanaka Educational Trust's Group of Institutions</option>
+    </optgroup>
+</select>
 
                     <select class="tree-select" id="selectDept">
+    <option value="">Select Department</option>
 
-                        <option>Select Dept: Information Technology (IT)</option>
+    <optgroup label="Computer & IT Related">
+        <option value="CSE">Computer Science and Engineering (CSE)</option>
+        <option value="CSE-AIML">CSE (AI & ML)</option>
+        <option value="CSE-DS">CSE (Data Science)</option>
+        <option value="CSE-CS">CSE (Cyber Security)</option>
+        <option value="CSE-IOT">CSE (IoT)</option>
+        <option value="CSBS">Computer Science and Business Systems (CSBS)</option>
+        <option value="IT">Information Technology (IT)</option>
+        <option value="AI">Artificial Intelligence (AI)</option>
+    </optgroup>
 
-                        <option>Computer Science & Engg (CSE)</option>
+    <optgroup label="Electronics Related">
+        <option value="ECE">Electronics and Communication Engg (ECE)</option>
+        <option value="EEE">Electronics and Electrical Engg (EEE)</option>
+        <option value="EIE">Electronics and Instrumentation Engg (EIE)</option>
+        <option value="AEIE">Applied Electronics and Instrumentation (AEIE)</option>
+        <option value="EE">Electrical Engineering (EE)</option>
+    </optgroup>
 
-                    </select>
+    <optgroup label="Core Engineering">
+        <option value="CE">Civil Engineering (CE)</option>
+        <option value="ME">Mechanical Engineering (ME)</option>
+        <option value="CHE">Chemical Engineering (ChE)</option>
+        <option value="PE">Production Engineering (PE)</option>
+        <option value="MME">Metallurgical Engineering</option>
+        <option value="MINING">Mining Engineering</option>
+    </optgroup>
+
+    <optgroup label="Specialized Engineering">
+        <option value="BT">Biotechnology (BT)</option>
+        <option value="FT">Food Technology (FT)</option>
+        <option value="CT">Ceramic Technology</option>
+        <option value="LT">Leather Technology</option>
+        <option value="TT">Textile Technology</option>
+        <option value="PST">Polymer Science & Technology</option>
+    </optgroup>
+</select>
 
                     <select class="tree-select" id="selectSem">
-
-                        <option>Select Semester: Semester 2</option>
-
-                        <option>Semester 3</option>
-
+                        <option value="">Select Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
                     </select>
 
-                </div>
+</div>
 
 
 
@@ -989,39 +1065,41 @@
 
 </script>  
 
-<!-- Report Item Modal -->
-<div id="reportModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-    <div class="bg-white rounded-2xl p-6 w-11/12 max-w-md shadow-2xl relative">
-        <button id="closeReportModal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-xl font-bold">&times;</button>
-        
-        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Report Lost / Found Item</h2>
+<!-- Report Item Modal (Fixed with Inline CSS Styles) -->
+    <div id="reportModal" class="modal-backdrop">
+        <div class="modal-box">
+            <button id="closeReportModal" class="modal-close">&times;</button>
+            
+            <div class="modal-header" style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--navy-blue);">Report Lost / Found Item</h2>
+            </div>
 
-        <form id="lostFoundForm" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-                <select id="itemStatus" class="w-full border border-gray-300 rounded-lg p-2.5 bg-white">
-                    <option value="LOST">LOST</option>
-                    <option value="FOUND">FOUND</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Item Title</label>
-                <input type="text" id="itemTitle" placeholder="e.g. Casio Calculator / College ID" required class="w-full border border-gray-300 rounded-lg p-2.5">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
-                <input type="text" id="itemLocation" placeholder="e.g. Heritage Lab 3 / JU Gate 1" required class="w-full border border-gray-300 rounded-lg p-2.5">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Description / Contact Info</label>
-                <textarea id="itemDesc" rows="3" placeholder="Details about the item & how to contact you" required class="w-full border border-gray-300 rounded-lg p-2.5"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2.5 rounded-xl transition duration-200">
-                Submit Report
-            </button>
-        </form>
+            <form id="lostFoundForm" class="auth-form">
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="itemStatus" class="tree-select" style="width: 100%; padding: 10px;">
+                        <option value="LOST">LOST</option>
+                        <option value="FOUND">FOUND</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Item Title</label>
+                    <input type="text" id="itemTitle" placeholder="e.g. Casio Calculator / College ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="itemLocation" placeholder="e.g. Heritage Lab 3 / JU Gate 1" required>
+                </div>
+                <div class="form-group">
+                    <label>Description / Contact Info</label>
+                    <textarea id="itemDesc" rows="3" placeholder="Details about the item & how to contact you" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-orange w-100 mt-10">
+                    Submit Report
+                </button>
+            </form>
+        </div>
     </div>
-</div>
 
 </body>
 

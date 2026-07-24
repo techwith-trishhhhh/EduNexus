@@ -481,3 +481,20 @@ body {
 .hidden {
   display: none !important;
 }
+
+/* অতিরিক্ত ফাঁকা জায়গা সরিয়ে স্বাভাবিক সাইজ করা হলো */
+.academic-tree-container {
+    padding-bottom: 0px !important;
+    position: relative;
+}
+
+#academics {
+    margin-bottom: 50px;
+}
+
+/* Disabled Options-এর স্টাইলিং */
+#selectDept option:disabled {
+    color: var(--text-muted) !important;
+    background-color: rgba(0, 0, 0, 0.05);
+    font-style: italic;
+}
