@@ -422,32 +422,43 @@
 
                 </div>
 
-               <!-- Single Clean Row for Buttons -->
-                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 15px;">
-                    <!-- Spacer for Handwritten Notes & PYQs -->
-                    <div style="grid-column: span 2;"></div>
+               <!-- Complete 5-Column Clean Action Row -->
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 15px;">
+    <!-- 1. Upload Handwritten Notes -->
+    <div style="text-align: center;">
+        <button id="openNotesModalBtn" style="background: #2563eb; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);">
+            <i class="fa-solid fa-file-signature"></i> Upload Notes
+        </button>
+    </div>
 
-                    <!-- 1. Upload Lab Manual -->
-                    <div style="text-align: center;">
-                        <button id="openLabModalBtn" style="background: #10b981; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);">
-                            <i class="fa-solid fa-flask"></i> Upload Lab Manual
-                        </button>
-                    </div>
+    <!-- 2. Upload PYQ -->
+    <div style="text-align: center;">
+        <button id="openPyqModalBtn" style="background: #f97316; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(249, 115, 22, 0.25);">
+            <i class="fa-solid fa-clock-rotate-left"></i> Upload PYQ
+        </button>
+    </div>
 
-                    <!-- 2. Upload Assignment -->
-                    <div style="text-align: center;">
-                        <button id="openAssignmentModalBtn" style="background: #8b5cf6; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);">
-                            <i class="fa-solid fa-file-arrow-up"></i> Upload Assignment
-                        </button>
-                    </div>
+    <!-- 3. Upload Lab Manual -->
+    <div style="text-align: center;">
+        <button id="openLabModalBtn" style="background: #10b981; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);">
+            <i class="fa-solid fa-flask"></i> Upload Lab Manual
+        </button>
+    </div>
 
-                    <!-- 3. Upload Resource / Book -->
-                    <div style="text-align: center;">
-                        <button id="openUploadModalBtn" style="background: #0f2b48; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(15, 43, 72, 0.25);">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Resource / Book
-                        </button>
-                    </div>
-                </div>
+    <!-- 4. Upload Assignment -->
+    <div style="text-align: center;">
+        <button id="openAssignmentModalBtn" style="background: #8b5cf6; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);">
+            <i class="fa-solid fa-file-arrow-up"></i> Upload Assignment
+        </button>
+    </div>
+
+    <!-- 5. Upload Resource / Book -->
+    <div style="text-align: center;">
+        <button id="openUploadModalBtn" style="background: #0f2b48; color: #fff; padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; width: 100%; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(15, 43, 72, 0.25);">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Resource / Book
+        </button>
+    </div>
+</div>
                 
                 
 
@@ -618,6 +629,136 @@
                     </form>
                 </div>
             </div>
+
+
+            <!-- Dedicated PYQ Upload Modal -->
+<div id="pyqUploadModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center;">
+    <div style="background: #ffffff; padding: 24px; border-radius: 16px; width: 100%; max-width: 520px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+            <h3 style="margin: 0; color: #0f2b48; font-size: 1.2rem; font-weight: 700;">📜 Upload PYQ (Previous Year Question)</h3>
+            <button id="closePyqUploadBtn" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
+        </div>
+
+        <form id="pyqForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">University / Institute</label>
+                    <select id="pyqUniversity" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="MAKAUT">MAKAUT</option>
+                        <option value="Jadavpur University">Jadavpur University (JU)</option>
+                        <option value="Calcutta University">Calcutta University (CU)</option>
+                        <option value="Other">Other Autonomous College</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Year</label>
+                    <input type="number" id="pyqYear" placeholder="e.g. 2023" min="2010" max="2026" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Department</label>
+                    <select id="pyqDept" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="">Select Department</option>
+                        <option value="Information Technology (IT)">Information Technology (IT)</option>
+                        <option value="Computer Science & Engineering (CSE)">Computer Science & Engineering (CSE)</option>
+                        <option value="Electronics & Comm. Engg (ECE)">Electronics & Comm. Engg (ECE)</option>
+                        <option value="Electrical Engineering (EE)">Electrical Engineering (EE)</option>
+                        <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
+                        <option value="Civil Engineering (CE)">Civil Engineering (CE)</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Semester</label>
+                    <select id="pyqSemester" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="">Select Sem</option>
+                        <option value="1st Sem">1st Sem</option>
+                        <option value="2nd Sem">2nd Sem</option>
+                        <option value="3rd Sem">3rd Sem</option>
+                        <option value="4th Sem">4th Sem</option>
+                        <option value="5th Sem">5th Sem</option>
+                        <option value="6th Sem">6th Sem</option>
+                        <option value="7th Sem">7th Sem</option>
+                        <option value="8th Sem">8th Sem</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Subject Name & Code</label>
+                <input type="text" id="pyqSubject" placeholder="e.g. Mathematics-II (BS-M201)" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+            </div>
+
+            <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">PDF / Google Drive Link</label>
+                <input type="url" id="pyqLink" placeholder="https://drive.google.com/file/d/..." required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+            </div>
+
+            <button type="submit" style="background: #f97316; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; margin-top: 6px; cursor: pointer;">
+                🚀 Submit PYQ
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Dedicated Handwritten Notes Upload Modal -->
+<div id="notesUploadModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center;">
+    <div style="background: #ffffff; padding: 24px; border-radius: 16px; width: 100%; max-width: 520px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+            <h3 style="margin: 0; color: #0f2b48; font-size: 1.2rem; font-weight: 700;">📝 Upload Handwritten Notes</h3>
+            <button id="closeNotesUploadBtn" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
+        </div>
+
+        <form id="notesForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Note Title / Topic</label>
+                <input type="text" id="notesTitle" placeholder="e.g. Data Structures Full Module 1 Notes" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Department</label>
+                    <select id="notesDept" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="">Select Dept</option>
+                        <option value="IT">IT</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EE">EE</option>
+                        <option value="ME">ME</option>
+                        <option value="CE">CE</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Semester</label>
+                    <select id="notesSemester" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #fff;">
+                        <option value="">Select Sem</option>
+                        <option value="1st Sem">1st Sem</option>
+                        <option value="2nd Sem">2nd Sem</option>
+                        <option value="3rd Sem">3rd Sem</option>
+                        <option value="4th Sem">4th Sem</option>
+                        <option value="5th Sem">5th Sem</option>
+                        <option value="6th Sem">6th Sem</option>
+                        <option value="7th Sem">7th Sem</option>
+                        <option value="8th Sem">8th Sem</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Drive / PDF Link</label>
+                <input type="url" id="notesLink" placeholder="https://drive.google.com/file/d/..." required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+            </div>
+
+            <button type="submit" style="background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; margin-top: 6px; cursor: pointer;">
+                🚀 Submit Notes
+            </button>
+        </form>
+    </div>
+</div>
 
         </section>
 

@@ -536,3 +536,38 @@ window.addEventListener('click', (e) => {
         labModal.style.display = 'none';
     }
 });
+
+
+// PYQ Modal Controls
+const openPyqModalBtn = document.getElementById('openPyqModalBtn');
+const closePyqUploadBtn = document.getElementById('closePyqUploadBtn');
+const pyqUploadModal = document.getElementById('pyqUploadModal');
+
+if(openPyqModalBtn && pyqUploadModal) {
+    openPyqModalBtn.addEventListener('click', () => {
+        pyqUploadModal.style.display = 'flex';
+    });
+}
+
+if(closePyqUploadBtn && pyqUploadModal) {
+    closePyqUploadBtn.addEventListener('click', () => {
+        pyqUploadModal.style.display = 'none';
+    });
+}
+
+// Handwritten Notes Modal Controls
+const openNotesModalBtn = document.getElementById('openNotesModalBtn');
+const closeNotesUploadBtn = document.getElementById('closeNotesUploadBtn');
+const notesUploadModal = document.getElementById('notesUploadModal');
+
+if(openNotesModalBtn && notesUploadModal) {
+    openNotesModalBtn.addEventListener('click', () => {
+        notesUploadModal.style.display = 'flex';
+    });
+}
+
+if(closeNotesUploadBtn && notesUploadModal) {
+    closeNotesUploadBtn.addEventListener('click', () => {
+        notesUploadModal.style.display = 'none';
+    });
+}
