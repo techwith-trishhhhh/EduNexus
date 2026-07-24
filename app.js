@@ -60,17 +60,19 @@ window.handleLogout = function() {
 };
 
 
-// ==========================================
-// 3. BENGAL PEER FINDER (REALTIME FETCH & NAVIGATION)
-// ==========================================
-window.connectWithPeer = function(peerName) {
-    const chatInput = document.getElementById('chatInput');
-    const chatSection = document.getElementById('students') || document.querySelector('.chat-footer') || document.getElementById('dmMessages');
+// Global Array to Store Peers
+let allPeers = [];
+let currentSelectedPeer = "Peer";
 
-    if (chatSection) {
-        chatSection.scrollIntoView({ behavior: 'smooth' });
-    }
+// Peer Card "Send Direct Message" Button Handler
+window.connectWithPeer = function(peerName) {
+    currentSelectedPeer = peerName;
     
+    // Update Right Side Chat Header
+    const activePeerLabel = document.getElementById('activeChatPeerName');
+    const chatInput = document.getElementById('chatInput');
+
+    if (activePeerLabel) activePeerLabel.innerText = `Chat with ${peerName}`;
     if (chatInput) {
         chatInput.focus();
         chatInput.placeholder = `Message to ${peerName}...`;
@@ -78,34 +80,80 @@ window.connectWithPeer = function(peerName) {
 };
 
 function loadPeerList() {
-    const peerGrid = document.querySelector(".peer-cards-container") || document.querySelector(".cards-grid"); 
-    if (!peerGrid) return;
+    const peerCardsList = document.getElementById("peerCardsList"); 
+    const searchInput = document.getElementById("peerSearchInput");
+    if (!peerCardsList) return;
 
+    // Realtime Fetching from Firestore "users" Collection
     onSnapshot(collection(db, "users"), (snapshot) => {
-        peerGrid.innerHTML = ""; // Clear existing static cards
-
+        allPeers = [];
         snapshot.forEach((doc) => {
-            const peer = doc.data();
-            
-            const card = document.createElement("div");
-            card.className = "peer-card bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3";
-            card.innerHTML = `
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center">
-                        ${peer.name ? peer.name.charAt(0) : 'U'}
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-gray-800">${peer.name || 'Anonymous User'}</h4>
-                        <p class="text-xs text-gray-500">${peer.college || ''} • ${peer.dept || ''} ${peer.year || ''}</p>
-                    </div>
-                </div>
-                <div class="flex flex-wrap gap-1 text-xs">
-                    ${peer.skills ? peer.skills.map(s => `<span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md">${s}</span>`).join('') : ''}
-                </div>
-                <button class="w-100 mt-2 bg-orange-500 text-white text-xs py-1.5 rounded-lg font-medium hover:bg-orange-600" onclick="window.connectWithPeer('${peer.name || 'Student'}')">Chat</button>
-            `;
-            peerGrid.appendChild(card);
+            allPeers.push({ id: doc.id, ...doc.data() });
         });
+        
+        renderPeerCards(allPeers);
+    });
+
+    // Search Filtering
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+            const query = e.target.value.toLowerCase();
+            const filteredPeers = allPeers.filter(peer => {
+                const name = (peer.name || '').toLowerCase();
+                const college = (peer.college || '').toLowerCase();
+                const dept = (peer.dept || '').toLowerCase();
+                const skills = peer.skills ? peer.skills.join(' ').toLowerCase() : '';
+
+                return name.includes(query) || college.includes(query) || dept.includes(query) || skills.includes(query);
+            });
+            renderPeerCards(filteredPeers);
+        });
+    }
+}
+
+function renderPeerCards(peers) {
+    const peerCardsList = document.getElementById("peerCardsList");
+    if (!peerCardsList) return;
+
+    peerCardsList.innerHTML = "";
+
+    if (peers.length === 0) {
+        peerCardsList.innerHTML = `<p style="text-align: center; color: #64748b; padding: 20px;">No registered peers found.</p>`;
+        return;
+    }
+
+    peers.forEach((peer) => {
+        const initials = peer.name 
+            ? peer.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) 
+            : "U";
+
+        const skillsHTML = peer.skills && Array.isArray(peer.skills)
+            ? peer.skills.map(s => `<span style="background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">${s}</span>`).join(" ")
+            : `<span style="background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;">Student</span>`;
+
+        const card = document.createElement("div");
+        card.style.cssText = "background: #ffffff; padding: 18px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 12px;";
+        
+        card.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="width: 44px; height: 44px; border-radius: 50%; background: #0f2b48; color: #ffffff; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;">
+                    ${initials}
+                </div>
+                <div>
+                    <h4 style="font-weight: 700; color: #0f2b48; font-size: 1rem; margin: 0;">${peer.name || 'Anonymous Student'}</h4>
+                    <p style="font-size: 0.8rem; color: #64748b; margin: 2px 0 0 0;">${peer.college || 'Engineering College'} • ${peer.dept || ''} ${peer.year || ''}</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                ${skillsHTML}
+            </div>
+
+            <button onclick="window.connectWithPeer('${peer.name || 'Peer'}')" style="width: 100%; background: #f97316; color: #ffffff; border: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fa-solid fa-paper-plane"></i> Send Direct Message
+            </button>
+        `;
+        peerCardsList.appendChild(card);
     });
 }
 
