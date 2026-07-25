@@ -699,3 +699,115 @@ if (closeAssignmentModalBtn && assignmentModal) {
         assignmentModal.style.display = 'none';
     });
 }
+
+
+// =========================================================
+// FETCH & SHOW ACADEMIC RESOURCES (MODULAR SDK)
+// =========================================================
+import { getDocs, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+// Global variable to hold fetched category data
+let currentFetchedResources = {
+    notes: [],
+    pyq: [],
+    lab: [],
+    assignment: [],
+    book: []
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const deptSelect = document.querySelectorAll('.section-block select')[1];
+    const semSelect = document.querySelectorAll('.section-block select')[2];
+
+    if (deptSelect) deptSelect.addEventListener('change', fetchResourcesFromFirebase);
+    if (semSelect) semSelect.addEventListener('change', fetchResourcesFromFirebase);
+
+    // Modal Close
+    const closeBtn = document.getElementById('closeResourceViewerBtn');
+    const modal = document.getElementById('resourceViewerModal');
+    if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+    }
+});
+
+// 1. Firebase Query on Select Change
+async function fetchResourcesFromFirebase() {
+    const deptSelects = document.querySelectorAll('.section-block select');
+    if (deptSelects.length < 3) return;
+
+    const selectedDept = deptSelects[1].value;
+    const selectedSem = deptSelects[2].value;
+
+    if (!selectedDept || !selectedSem) return;
+
+    try {
+        const q = query(
+            collection(db, "resources"),
+            where("dept", "==", selectedDept),
+            where("semester", "==", selectedSem)
+        );
+
+        const snapshot = await getDocs(q);
+
+        // Reset Cache
+        currentFetchedResources = { notes: [], pyq: [], lab: [], assignment: [], book: [] };
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            if (currentFetchedResources[data.category]) {
+                currentFetchedResources[data.category].push(data);
+            }
+        });
+
+        console.log("Database Sync Complete:", currentFetchedResources);
+    } catch (err) {
+        console.error("Error loading resources:", err);
+    }
+}
+
+// 2. Open Specific Category Modal on Card Click
+window.showCategoryResources = function(categoryKey, categoryName) {
+    const deptSelects = document.querySelectorAll('.section-block select');
+    const selectedDept = deptSelects[1] ? deptSelects[1].value : "";
+    const selectedSem = deptSelects[2] ? deptSelects[2].value : "";
+
+    if (!selectedDept || !selectedSem) {
+        alert("⚠️ Please select Department and Semester first!");
+        return;
+    }
+
+    const modal = document.getElementById('resourceViewerModal');
+    const modalTitle = document.getElementById('resourceModalTitle');
+    const itemsContainer = document.getElementById('resourceItemsList');
+
+    if (modalTitle) modalTitle.innerText = `${categoryName} (${selectedDept} - ${selectedSem})`;
+    if (itemsContainer) itemsContainer.innerHTML = '';
+
+    const items = currentFetchedResources[categoryKey] || [];
+
+    if (items.length === 0) {
+        if (itemsContainer) {
+            itemsContainer.innerHTML = `
+                <div style="text-align: center; color: #94a3b8; padding: 20px; font-size: 0.9rem;">
+                    📂 No ${categoryName} uploaded yet for ${selectedDept} ${selectedSem}.
+                </div>`;
+        }
+    } else {
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.style.cssText = "background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;";
+            card.innerHTML = `
+                <div>
+                    <h5 style="margin: 0; color: #0f2b48; font-size: 0.9rem; font-weight: 600;">${item.title}</h5>
+                    <small style="color: #64748b; font-size: 0.75rem;">Category: ${item.category.toUpperCase()}</small>
+                </div>
+                <a href="${item.fileUrl || item.link}" target="_blank" style="background: #2563eb; color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
+                    📥 View / Download
+                </a>
+            `;
+            if (itemsContainer) itemsContainer.appendChild(card);
+        });
+    }
+
+    if (modal) modal.style.display = 'flex';
+};
